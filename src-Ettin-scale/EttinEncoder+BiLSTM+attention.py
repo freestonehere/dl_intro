@@ -54,7 +54,7 @@ def parse_args():
     parser.add_argument("--model_name", type=str, default="jhu-clsp/ettin-encoder-150m")
     parser.add_argument("--device", type=str, default=None)
 
-    parser.add_argument("--subset_size", type=int, default=6000)
+    parser.add_argument("--subset_size", type=int, default=10000)
     parser.add_argument("--val_ratio", type=float, default=0.2)
 
     parser.add_argument("--max_length", type=int, default=256)
