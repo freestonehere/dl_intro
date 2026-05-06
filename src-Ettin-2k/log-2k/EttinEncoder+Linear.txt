@@ -1,0 +1,128 @@
+=====================================
+max_length = 256
+=====================================
+❄️ 正在冻结主干网络，仅保留分类头可训练...
+✓ 总参数量: 149,606,402
+✓ 可训练参数量: 1,538 (0.00%)
+
+📂 加载 Enron 垃圾邮件数据集: ../input/enron-email-dataset/emails.csv ...
+🧹 基础数据清理（保留全部邮件内容，无邮件头删除）...
+🔍 从全量数据中随机采样 2000 条邮件...
+✓ 最终数据集大小: 2000
+
+✂️  分割训练集和验证集...
+✓ 训练集大小: 1600
+✓ 验证集大小: 400
+✓ 训练集标签分布: [803 797]
+✓ 验证集标签分布: [201 199]
+
+🔄 未命中缓存，开始对 [train_2k] 进行预分词并缓存...
+✅ train_2k 缓存已保存到 ./cache_EttinEncoder+Linear
+🔄 未命中缓存，开始对 [val_2k] 进行预分词并缓存...
+✅ val_2k 缓存已保存到 ./cache_EttinEncoder+Linear
+✓ DataLoader 已创建, 训练集 batches: 13
+✓ DataLoader 已创建, 验证集 batches: 4
+
+============================================================
+🚀 开始极速训练 (Linear Probing + AMP + Cache) ...
+============================================================
+
+Epoch 1/20
+  Train Loss: 0.7368, Train Acc: 0.4713
+  Val   Loss: 0.7254, Val   Acc: 0.4950
+
+Epoch 2/20
+  Train Loss: 0.7218, Train Acc: 0.4981
+  Val   Loss: 0.6970, Val   Acc: 0.5600
+
+Epoch 3/20
+  Train Loss: 0.6856, Train Acc: 0.5644
+  Val   Loss: 0.6627, Val   Acc: 0.6025
+
+Epoch 4/20
+  Train Loss: 0.6567, Train Acc: 0.6181
+  Val   Loss: 0.6347, Val   Acc: 0.6575
+
+Epoch 5/20
+  Train Loss: 0.6301, Train Acc: 0.6656
+  Val   Loss: 0.6090, Val   Acc: 0.7100
+
+Epoch 6/20
+  Train Loss: 0.6059, Train Acc: 0.7144
+  Val   Loss: 0.5858, Val   Acc: 0.7425
+
+Epoch 7/20
+  Train Loss: 0.5851, Train Acc: 0.7531
+  Val   Loss: 0.5668, Val   Acc: 0.7675
+
+Epoch 8/20
+  Train Loss: 0.5700, Train Acc: 0.7719
+  Val   Loss: 0.5516, Val   Acc: 0.7925
+
+Epoch 9/20
+  Train Loss: 0.5542, Train Acc: 0.7887
+  Val   Loss: 0.5354, Val   Acc: 0.8175
+
+Epoch 10/20
+  Train Loss: 0.5410, Train Acc: 0.8037
+  Val   Loss: 0.5220, Val   Acc: 0.8300
+
+Epoch 11/20
+  Train Loss: 0.5274, Train Acc: 0.8175
+  Val   Loss: 0.5115, Val   Acc: 0.8425
+
+Epoch 12/20
+  Train Loss: 0.5190, Train Acc: 0.8287
+  Val   Loss: 0.5026, Val   Acc: 0.8450
+
+Epoch 13/20
+  Train Loss: 0.5101, Train Acc: 0.8337
+  Val   Loss: 0.4952, Val   Acc: 0.8425
+
+Epoch 14/20
+  Train Loss: 0.5049, Train Acc: 0.8400
+  Val   Loss: 0.4889, Val   Acc: 0.8450
+
+Epoch 15/20
+  Train Loss: 0.4979, Train Acc: 0.8413
+  Val   Loss: 0.4833, Val   Acc: 0.8525
+
+Epoch 16/20
+  Train Loss: 0.4933, Train Acc: 0.8475
+  Val   Loss: 0.4787, Val   Acc: 0.8550
+
+Epoch 17/20
+  Train Loss: 0.4898, Train Acc: 0.8506
+  Val   Loss: 0.4757, Val   Acc: 0.8525
+
+Epoch 18/20
+  Train Loss: 0.4884, Train Acc: 0.8500
+  Val   Loss: 0.4735, Val   Acc: 0.8550
+
+Epoch 19/20
+  Train Loss: 0.4838, Train Acc: 0.8500
+  Val   Loss: 0.4722, Val   Acc: 0.8550
+
+Epoch 20/20
+  Train Loss: 0.4853, Train Acc: 0.8506
+  Val   Loss: 0.4717, Val   Acc: 0.8550
+
+============================================================
+📊 最终验证结果
+============================================================
+A_val Accuracy: 0.8550
+
+分类报告:
+              precision    recall  f1-score   support
+
+   正常邮件(ham)       0.86      0.85      0.85       201
+  垃圾邮件(spam)       0.85      0.86      0.86       199
+
+    accuracy                           0.85       400
+   macro avg       0.86      0.86      0.85       400
+weighted avg       0.86      0.85      0.85       400
+
+
+💾 保存模型到 ./EttinEncoder+Linear-2k ...
+Writing model shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  2.01it/s]
+✓ 完成！

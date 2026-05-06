@@ -1,0 +1,19 @@
+.vscode
+__pycache__
+
+# 无用的数据集
+enron-email-dataset-org
+archive.zip
+enron_spam_data.zip
+
+# 探索文件
+LSTM
+Ettin
+EnronSpamDetection
+资源.md
+
+v0
+v1
+*.pt
+*.json
+model.safetensors

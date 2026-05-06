@@ -1,0 +1,275 @@
+============================
+max_length = 256
+============================
+📂 加载 Enron 垃圾邮件数据集: ../input/enron-email-dataset/emails.csv ...
+🧹 基础数据清理（保留全部邮件内容，无邮件头删除）...
+✓ 清洗后数据集大小: 33267
+
+🎯 构造 2000 条随机子集 ...
+✓ 子集 A 大小: 2000
+✓ A 标签分布:
+label
+0    1004
+1     996
+Name: count, dtype: int64
+
+✂️  划分 A_train / A_val ...
+✓ A_train 大小: 1600
+✓ A_val 大小: 400
+✓ A_train 标签分布:
+label
+0    803
+1    797
+Name: count, dtype: int64
+✓ A_val 标签分布:
+label
+0    201
+1    199
+Name: count, dtype: int64
+
+🔄 开始提取 A_train 完整 embedding ...
+🔍 提取完整 embedding: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 50/50 [00:16<00:00,  2.99it/s]
+🔄 开始提取 A_val 完整 embedding ...
+🔍 提取完整 embedding: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 13/13 [00:04<00:00,  3.22it/s]
+✅ 完整 embedding 已缓存到 ./cache_EttinEncoder+BiLSTM+attention
+
+============================================================
+🚀 开始训练 BiLSTM + Attention Pooling 分类器 ...
+============================================================
+
+Epoch 1/20                                                                                                                                                       
+  Train Loss: 0.3535, Train Acc: 0.8256
+  Val   Loss: 0.1590, Val   Acc: 0.9425
+
+Epoch 2/20                                                                                                                                                       
+  Train Loss: 0.1444, Train Acc: 0.9450
+  Val   Loss: 0.1509, Val   Acc: 0.9375
+
+Epoch 3/20                                                                                                                                                       
+  Train Loss: 0.0918, Train Acc: 0.9663
+  Val   Loss: 0.1329, Val   Acc: 0.9450
+
+Epoch 4/20                                                                                                                                                       
+  Train Loss: 0.0680, Train Acc: 0.9775
+  Val   Loss: 0.1388, Val   Acc: 0.9475
+
+Epoch 5/20                                                                                                                                                       
+  Train Loss: 0.0377, Train Acc: 0.9875
+  Val   Loss: 0.1114, Val   Acc: 0.9650
+
+Epoch 6/20                                                                                                                                                       
+  Train Loss: 0.0097, Train Acc: 0.9975
+  Val   Loss: 0.1338, Val   Acc: 0.9575
+
+Epoch 7/20                                                                                                                                                       
+  Train Loss: 0.0094, Train Acc: 0.9981
+  Val   Loss: 0.1917, Val   Acc: 0.9675
+
+Epoch 8/20                                                                                                                                                       
+  Train Loss: 0.0014, Train Acc: 1.0000
+  Val   Loss: 0.1443, Val   Acc: 0.9625
+
+Epoch 9/20                                                                                                                                                       
+  Train Loss: 0.0025, Train Acc: 0.9994
+  Val   Loss: 0.1349, Val   Acc: 0.9700
+
+Epoch 10/20                                                                                                                                                      
+  Train Loss: 0.0102, Train Acc: 0.9950
+  Val   Loss: 0.1565, Val   Acc: 0.9475
+
+Epoch 11/20                                                                                                                                                      
+  Train Loss: 0.0161, Train Acc: 0.9956
+  Val   Loss: 0.1140, Val   Acc: 0.9700
+
+Epoch 12/20                                                                                                                                                      
+  Train Loss: 0.0192, Train Acc: 0.9912
+  Val   Loss: 0.3791, Val   Acc: 0.9075
+
+Epoch 13/20                                                                                                                                                      
+  Train Loss: 0.0200, Train Acc: 0.9925
+  Val   Loss: 0.1754, Val   Acc: 0.9450
+
+Epoch 14/20                                                                                                                                                      
+  Train Loss: 0.0030, Train Acc: 0.9994
+  Val   Loss: 0.1428, Val   Acc: 0.9675
+
+Epoch 15/20                                                                                                                                                      
+  Train Loss: 0.0004, Train Acc: 1.0000
+  Val   Loss: 0.1657, Val   Acc: 0.9675
+
+Epoch 16/20                                                                                                                                                      
+  Train Loss: 0.0002, Train Acc: 1.0000
+  Val   Loss: 0.1607, Val   Acc: 0.9700
+
+Epoch 17/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.1697, Val   Acc: 0.9675
+
+Epoch 18/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.1725, Val   Acc: 0.9675
+
+Epoch 19/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.1744, Val   Acc: 0.9675
+
+Epoch 20/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.1742, Val   Acc: 0.9675
+
+============================================================
+📊 最终验证结果
+============================================================
+A_val Accuracy: 0.9700
+
+分类报告:
+              precision    recall  f1-score   support
+
+   正常邮件(ham)       0.99      0.95      0.97       201
+  垃圾邮件(spam)       0.95      0.99      0.97       199
+
+    accuracy                           0.97       400
+   macro avg       0.97      0.97      0.97       400
+weighted avg       0.97      0.97      0.97       400
+
+
+✓ 完成！
+
+
+
+==============================
+max_length = 128
+==============================
+📂 加载 Enron 垃圾邮件数据集: ../input/enron-email-dataset/emails.csv ...
+🧹 基础数据清理（保留全部邮件内容，无邮件头删除）...
+✓ 清洗后数据集大小: 33267
+
+🎯 构造 2000 条随机子集 ...
+✓ 子集 A 大小: 2000
+✓ A 标签分布:
+label
+0    1004
+1     996
+Name: count, dtype: int64
+
+✂️  划分 A_train / A_val ...
+✓ A_train 大小: 1600
+✓ A_val 大小: 400
+✓ A_train 标签分布:
+label
+0    803
+1    797
+Name: count, dtype: int64
+✓ A_val 标签分布:
+label
+0    201
+1    199
+Name: count, dtype: int64
+
+🔄 开始提取 A_train 完整 embedding ...
+🔍 提取完整 embedding: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 50/50 [00:09<00:00,  5.25it/s]
+🔄 开始提取 A_val 完整 embedding ...
+🔍 提取完整 embedding: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 13/13 [00:02<00:00,  5.55it/s]
+✅ 完整 embedding 已缓存到 ./cache_EttinEncoder+BiLSTM+attention
+
+============================================================
+🚀 开始训练 BiLSTM + Attention Pooling 分类器 ...
+============================================================
+
+Epoch 1/20                                                                                                                                                       
+  Train Loss: 0.3902, Train Acc: 0.8031
+  Val   Loss: 0.1971, Val   Acc: 0.9250
+
+Epoch 2/20                                                                                                                                                       
+  Train Loss: 0.1934, Train Acc: 0.9219
+  Val   Loss: 0.1889, Val   Acc: 0.9275
+
+Epoch 3/20                                                                                                                                                       
+  Train Loss: 0.1052, Train Acc: 0.9613
+  Val   Loss: 0.1725, Val   Acc: 0.9275
+
+Epoch 4/20                                                                                                                                                       
+  Train Loss: 0.0567, Train Acc: 0.9806
+  Val   Loss: 0.2292, Val   Acc: 0.9250
+
+Epoch 5/20                                                                                                                                                       
+  Train Loss: 0.0606, Train Acc: 0.9769
+  Val   Loss: 0.1890, Val   Acc: 0.9300
+
+Epoch 6/20                                                                                                                                                       
+  Train Loss: 0.0343, Train Acc: 0.9912
+  Val   Loss: 0.1577, Val   Acc: 0.9500
+
+Epoch 7/20                                                                                                                                                       
+  Train Loss: 0.0175, Train Acc: 0.9938
+  Val   Loss: 0.1291, Val   Acc: 0.9575
+
+Epoch 8/20                                                                                                                                                       
+  Train Loss: 0.0151, Train Acc: 0.9956
+  Val   Loss: 0.2788, Val   Acc: 0.9275
+
+Epoch 9/20                                                                                                                                                       
+  Train Loss: 0.0085, Train Acc: 0.9975
+  Val   Loss: 0.2243, Val   Acc: 0.9375
+
+Epoch 10/20                                                                                                                                                      
+  Train Loss: 0.0031, Train Acc: 1.0000
+  Val   Loss: 0.2200, Val   Acc: 0.9500
+
+Epoch 11/20                                                                                                                                                      
+  Train Loss: 0.0009, Train Acc: 1.0000
+  Val   Loss: 0.1847, Val   Acc: 0.9525
+
+Epoch 12/20                                                                                                                                                      
+  Train Loss: 0.0002, Train Acc: 1.0000
+  Val   Loss: 0.1844, Val   Acc: 0.9550
+
+Epoch 13/20                                                                                                                                                      
+  Train Loss: 0.0002, Train Acc: 1.0000
+  Val   Loss: 0.1863, Val   Acc: 0.9550
+
+Epoch 14/20                                                                                                                                                      
+  Train Loss: 0.0002, Train Acc: 1.0000
+  Val   Loss: 0.1939, Val   Acc: 0.9575
+
+Epoch 15/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.1970, Val   Acc: 0.9575
+
+Epoch 16/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.2001, Val   Acc: 0.9575
+
+Epoch 17/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.2040, Val   Acc: 0.9575
+
+Epoch 18/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.2037, Val   Acc: 0.9575
+
+Epoch 19/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.2056, Val   Acc: 0.9575
+
+Epoch 20/20                                                                                                                                                      
+  Train Loss: 0.0001, Train Acc: 1.0000
+  Val   Loss: 0.2077, Val   Acc: 0.9575
+
+============================================================
+📊 最终验证结果
+============================================================
+A_val Accuracy: 0.9575
+
+分类报告:
+              precision    recall  f1-score   support
+
+   正常邮件(ham)       0.97      0.94      0.96       201
+  垃圾邮件(spam)       0.94      0.97      0.96       199
+
+    accuracy                           0.96       400
+   macro avg       0.96      0.96      0.96       400
+weighted avg       0.96      0.96      0.96       400
+
+
+✓ 完成！
