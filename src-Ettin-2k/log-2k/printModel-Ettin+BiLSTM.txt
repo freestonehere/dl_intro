@@ -1,0 +1,197 @@
+==================================
+说明 tokenizer 不是按单词切。
+
+而是：
+
+子词（subword）子词比单词泛化能力更强
+==================================
+Transformer 已经能建模上下文了为什么还接 LSTM？。
+
+原因是：
+Transformer擅长：
+全局语义
+
+LSTM擅长：顺序模式局部时序
+
+在 spam 检测里：
+limited offer
+click now
+mortgage rate
+free money
+这种：
+局部连续模式
+LSTM 很敏感。
+==================================
+max_length 是针对 token 的 max_length
+
+
+================================================================================
+📌 Ettin Encoder 结构
+================================================================================
+ModernBertModel(
+  (embeddings): ModernBertEmbeddings(
+    (tok_embeddings): Embedding(50368, 768, padding_idx=50283)
+    (norm): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (drop): Dropout(p=0.0, inplace=False)
+  )
+  (layers): ModuleList(
+    (0): ModernBertEncoderLayer(
+      (attn_norm): Identity()
+      (attn): ModernBertAttention(
+        (Wqkv): Linear(in_features=768, out_features=2304, bias=False)
+        (Wo): Linear(in_features=768, out_features=768, bias=False)
+        (out_drop): Identity()
+      )
+      (mlp_norm): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (mlp): ModernBertMLP(
+        (Wi): Linear(in_features=768, out_features=2304, bias=False)
+        (act): GELUActivation()
+        (drop): Dropout(p=0.0, inplace=False)
+        (Wo): Linear(in_features=1152, out_features=768, bias=False)
+      )
+    )
+    (1-21): 21 x ModernBertEncoderLayer(
+      (attn_norm): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (attn): ModernBertAttention(
+        (Wqkv): Linear(in_features=768, out_features=2304, bias=False)
+        (Wo): Linear(in_features=768, out_features=768, bias=False)
+        (out_drop): Identity()
+      )
+      (mlp_norm): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (mlp): ModernBertMLP(
+        (Wi): Linear(in_features=768, out_features=2304, bias=False)
+        (act): GELUActivation()
+        (drop): Dropout(p=0.0, inplace=False)
+        (Wo): Linear(in_features=1152, out_features=768, bias=False)
+      )
+    )
+  )
+  (final_norm): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+  (rotary_emb): ModernBertRotaryEmbedding()
+)
+================================================================================
+
+📂 加载数据集: ../input/enron-email-dataset/emails.csv
+✓ 清洗后数据量: 33162
+
+✓ 平衡子集大小: 2000
+label
+1    1000
+0    1000
+Name: count, dtype: int64
+
+================================================================================
+🔬 DEBUG: 真实样本 Tensor Flow
+================================================================================
+📧 原始邮件文本（前300字符）:
+
+thanks for the story ! have an all day meeting today , and my grandparents are going back to maryland . i did get a pair of pj ' s for meaghan at gymboree - the red ones with the little pique heart design . hope you did not get them too ! bonnie hitschel 210 - 283 - 2456 - - - - - original message -
+
+🏷 标签: 0 (ham)
+
+--------------------------------------------------------------------------------
+Step1️⃣ Tokenizer
+--------------------------------------------------------------------------------
+input_ids shape      : torch.Size([1, 128])
+attention_mask shape : torch.Size([1, 128])
+
+前20个 token ids:
+
+tensor([50281, 35501,   323,   253,  2926,  2195,   452,   271,   512,  1388,
+         4804,  3063,  1157,   285,   619, 37186,   403,  1469,   896,   281])
+
+前20个 tokens:
+
+['[CLS]', 'thanks', 'Ġfor', 'Ġthe', 'Ġstory', 'Ġ!', 'Ġhave', 'Ġan', 'Ġall', 'Ġday', 'Ġmeeting', 'Ġtoday', 'Ġ,', 'Ġand', 'Ġmy', 'Ġgrandparents', 'Ġare', 'Ġgoing', 'Ġback', 'Ġto']
+
+
+--------------------------------------------------------------------------------
+Step2️⃣ Ettin Encoder
+--------------------------------------------------------------------------------
+last_hidden_state shape: torch.Size([1, 128, 768])
+
+含义:
+B = batch size
+L = token length
+H = hidden dimension
+
+--------------------------------------------------------------------------------
+Step3️⃣ BiLSTM 输入
+--------------------------------------------------------------------------------
+真实 token 长度: 128
+BiLSTM 输入 shape: torch.Size([1, 128, 768])
+
+================================================================================
+📌 BiLSTM 分类器结构
+================================================================================
+BiLSTMClassifier(
+  (lstm): LSTM(768, 256, batch_first=True, bidirectional=True)
+  (dropout): Dropout(p=0.2, inplace=False)
+  (fc): Linear(in_features=512, out_features=2, bias=True)
+)
+================================================================================
+
+--------------------------------------------------------------------------------
+Step4️⃣ BiLSTM 内部 Tensor
+--------------------------------------------------------------------------------
+hn shape: torch.Size([2, 1, 256])
+cn shape: torch.Size([2, 1, 256])
+
+解释:
+[num_layers*directions, B, hidden_size]
+
+forward_last shape : torch.Size([1, 256])
+backward_last shape: torch.Size([1, 256])
+
+concat 后 shape: torch.Size([1, 512])
+
+--------------------------------------------------------------------------------
+Step5️⃣ Linear 分类层
+--------------------------------------------------------------------------------
+logits shape: torch.Size([1, 2])
+
+softmax 概率:
+tensor([[0.5378, 0.4622]], device='cuda:0', grad_fn=<SoftmaxBackward0>)
+
+预测类别: 0 (ham)
+
+================================================================================
+
+🔄 提取训练 embedding
+🔍 提取完整 embedding: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 50/50 [00:16<00:00,  3.07it/s]
+🔄 提取验证 embedding
+🔍 提取完整 embedding: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 13/13 [00:02<00:00,  5.45it/s]
+
+================================================================================
+🚀 开始训练
+================================================================================
+                                                                                                                                                                                                         
+Epoch 1/3
+Train Loss: 0.3768 | Train Acc: 0.8063
+Val   Loss: 0.2001 | Val   Acc: 0.9225
+                                                                                                                                                                                                         
+Epoch 2/3
+Train Loss: 0.1124 | Train Acc: 0.9581
+Val   Loss: 0.1745 | Val   Acc: 0.9375
+                                                                                                                                                                                                         
+Epoch 3/3
+Train Loss: 0.0685 | Train Acc: 0.9781
+Val   Loss: 0.3257 | Val   Acc: 0.8975
+
+================================================================================
+📊 最终验证结果
+================================================================================
+
+Best Accuracy: 0.9375
+
+              precision    recall  f1-score   support
+
+   正常邮件(ham)       0.94      0.94      0.94       200
+  垃圾邮件(spam)       0.94      0.94      0.94       200
+
+    accuracy                           0.94       400
+   macro avg       0.94      0.94      0.94       400
+weighted avg       0.94      0.94      0.94       400
+
+
+✓ 完成！

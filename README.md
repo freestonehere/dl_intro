@@ -9,8 +9,13 @@ project/
 ```
 
 ## 二、基于 Ettin 的结果
-[Ettin 模型链接](https://github.com/JHU-CLSP/ettin-encoder-vs-decoder)
+- [Ettin 模型链接](https://github.com/JHU-CLSP/ettin-encoder-vs-decoder)
+- [modern bert 团队博客](https://huggingface.co/blog/modernbert)
+- 
 
 ## 三、项目亮点
 1. embedding 用 cache 存储，加快训练速度
 2. 使用多种 embedding 做实验：nn.embeddding, EttinEncoder
+
+## 四、问题
+1. 为什么 Ettin 的嵌入效果比 nn.Embedding 好？
